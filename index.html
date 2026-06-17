@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: #333;
+}
+
+.container {
+  padding: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e63950;
+}
+
+.heart {
+  font-size: 30px;
+  cursor: pointer;
+}
+
+#gameArea span {
+  position: absolute;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b0f98dc3b.mp3?filename=romantic-110421.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<!-- HALAMAN 1 -->
+<div id="page1">
+  <h1>Hai Kamu ❤️</h1>
+  <p>Aku punya sesuatu yang ingin aku sampaikan...</p>
+  <button onclick="nextPage(2)">Lanjut</button>
+</div>
+
+<!-- HALAMAN 2 -->
+<div id="page2" class="hidden">
+  <h2>Maaf ya...</h2>
+  <p>
+    Aku tahu aku banyak salah.  
+    Aku tahu mungkin aku sering bikin kamu kecewa.  
+    Tapi satu hal yang harus kamu tahu...
+  </p>
+  <button onclick="nextPage(3)">Lanjut</button>
+</div>
+
+<!-- HALAMAN 3 -->
+<div id="page3" class="hidden">
+  <h2>Aku Sayang Kamu ❤️</h2>
+  <p>
+    9 bulan ini bukan waktu yang sebentar...  
+    Terima kasih sudah tetap bertahan sejauh ini.  
+  </p>
+  <button onclick="nextPage(4)">Main Game ❤️</button>
+</div>
+
+<!-- GAME 1: TEBAK KODE -->
+<div id="page4" class="hidden">
+  <h2>Game 1: Tebak Kode Rahasia 🔐</h2>
+  <p>Petunjuk: Tanggal jadian kita (contoh: 1110)</p>
+  <input type="text" id="codeInput">
+  <button onclick="checkCode()">Submit</button>
+  <p id="result"></p>
+</div>
+
+<!-- GAME 2: KLIK HATI -->
+<div id="page5" class="hidden">
+  <h2>Game 2: Tangkap Hatinya ❤️</h2>
+  <p>Klik hati sebanyak mungkin!</p>
+  <div id="gameArea" style="height:300px; position:relative;"></div>
+  <p>Score: <span id="score">0</span></p>
+  <button onclick="startGame()">Mulai</button>
+  <button onclick="nextPage(6)">Lanjut</button>
+</div>
+
+<!-- UCAPAN 9 BULAN -->
+<div id="page6" class="hidden">
+  <h2>Untuk Kamu 💖</h2>
+  <p>
+    Terima kasih untuk 9 bulan yang luar biasa ini.  
+    Terima kasih sudah sabar menghadapi aku.  
+    Terima kasih untuk semua tawa, perhatian, dan cinta yang kamu kasih.  
+  </p>
+
+  <p>
+    Aku mungkin bukan yang terbaik,  
+    tapi aku selalu berusaha jadi yang terbaik buat kamu.  
+  </p>
+
+  <p>
+    Aku minta maaf atas semua kesalahan aku...  
+    Aku cuma gak mau kehilangan kamu i love you FATHUR RAHMAN AL GHOZI.  
+  </p>
+
+  <button onclick="nextPage(7)">Puzzle Terakhir</button>
+</div>
+
+<!-- PUZZLE -->
+<div id="page7" class="hidden">
+  <h2>Puzzle ❤️</h2>
+  <p>Susun kata ini jadi kalimat:</p>
+  <p><b>KAMU - SAYANG - AKU</b></p>
+  <input type="text" id="puzzleInput">
+  <button onclick="checkPuzzle()">Jawab</button>
+  <p id="puzzleResult"></p>
+</div>
+
+<!-- ENDING -->
+<div id="page8" class="hidden">
+  <h1>Aku Sayang Kamu ❤️</h1>
+  <p>
+    Mau gak kita mulai lagi dari awal,  
+    tapi dengan versi kita yang lebih baik?
+  </p>
+  <h2>💖</h2>
+</div>
+
+</div>
+
+<script>
+
+function nextPage(page) {
+  document.querySelectorAll(".container > div").forEach(div => div.classList.add("hidden"));
+  document.getElementById("page" + page).classList.remove("hidden");
+}
+
+// GAME 1
+function checkCode() {
+  let code = document.getElementById("codeInput").value;
+  if(code === "1110") {
+    document.getElementById("result").innerHTML = "Benar ❤️";
+    setTimeout(()=> nextPage(5), 1000);
+  } else {
+    document.getElementById("result").innerHTML = "Salah 😢 coba lagi";
+  }
+}
+
+// GAME 2
+let score = 0;
+
+function startGame() {
+  let area = document.getElementById("gameArea");
+  area.innerHTML = "";
+  score = 0;
+  document.getElementById("score").innerText = score;
+
+  for(let i=0;i<10;i++){
+    let heart = document.createElement("span");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.top = Math.random()*250 + "px";
+    heart.style.left = Math.random()*300 + "px";
+
+    heart.onclick = function() {
+      score++;
+      document.getElementById("score").innerText = score;
+      this.remove();
+    }
+
+    area.appendChild(heart);
+  }
+}
+
+// PUZZLE
+function checkPuzzle() {
+  let answer = document.getElementById("puzzleInput").value.toLowerCase();
+  if(answer.includes("aku sayang kamu")) {
+    document.getElementById("puzzleResult").innerHTML = "Jawaban benar ❤️";
+    setTimeout(()=> nextPage(8), 1000);
+  } else {
+    document.getElementById("puzzleResult").innerHTML = "Coba lagi ya 😢";
+  }
+}
+
+</script>
+
+</body>
+    </html>
